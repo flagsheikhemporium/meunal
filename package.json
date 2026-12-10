@@ -1,0 +1,89 @@
+{
+  "name": "hood-traders",
+  "version": "0.2.1",
+  "description": "A TypeScript framework and runnable fleet of autonomous agents for Robinhood Chain (chain ID 4663): memecoin and Stock Token premium strategies, risk caps checked before every order, paper mode by default, live decision-journal dashboard.",
+  "keywords": [
+    "robinhood-chain",
+    "trading-bot",
+    "trading-agent",
+    "autonomous-agent",
+    "memecoin",
+    "stock-tokens",
+    "noxa",
+    "the-odyssey",
+    "chainlink",
+    "uniswap-v3",
+    "usdg",
+    "paper-trading",
+    "kill-switch",
+    "risk-management",
+    "typescript",
+    "viem",
+    "evm",
+    "defi"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "nirholas (https://x.com/nichxbt)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/robinhood-chain-traders.git"
+  },
+  "homepage": "https://nirholas.github.io/robinhood-chain-traders/",
+  "bugs": {
+    "url": "https://github.com/nirholas/robinhood-chain-traders/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^22.20.0 || >=24.5.0"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "dashboard",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "hood-traders": "./dist/main.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "start": "node dist/main.js",
+    "dev": "tsx watch src/main.ts",
+    "fleet": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "test:e2e": "vitest run tests/e2e --testTimeout 120000",
+    "snapshot": "tsx scripts/capture-snapshot.ts",
+    "testnet-trade": "tsx scripts/testnet-trade.ts",
+    "capture-session": "node scripts/capture-session.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "hoodchain": "^0.1.1",
+    "viem": "^2.58.13",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "ws@>=8.0.0 <8.23.0": "^8.23.1",
+    "ws@>=7.0.0 <7.5.14": "^7.5.14"
+  }
+}
